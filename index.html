@@ -1,265 +1,214 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Student Registration Portal</title>
-  <!-- Link to external stylesheet -->
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Preparation Tracker</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- ===== PAGE HEADER ===== -->
-  <header class="site-header">
-    <div class="header-inner">
-      <div class="logo-mark">SRP</div>
-      <div>
-        <h1 class="site-title">Student Registration Portal</h1>
-        <p class="site-sub">Fill in your details to register for a course</p>
-      </div>
+<header>
+    <nav class="navbar">
+
+        <h1 class="logo">
+            Placement<span>Track</span>
+        </h1>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#add-task">Tasks</a></li>
+            <li><a href="register.html">Registration</a></li>
+            <li><a href="#tips">Tips</a></li>
+        </ul>
+
+    </nav>
+</header>
+
+<section id="home" class="hero">
+
+    <div class="hero-content">
+
+        <h2>
+            Prepare Smart.<br>
+            Track Progress.<br>
+            <span>Get Placed.</span>
+        </h2>
+
+        <p>
+            Organize your placement preparation activities and stay consistent throughout your placement journey.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#add-task" class="btn btn-yellow">
+                Start Tracking
+            </a>
+
+            <a href="register.html" class="btn btn-white">
+                Register Now
+            </a>
+
+        </div>
+
     </div>
-  </header>
 
-  <!-- ===== MAIN CONTENT ===== -->
-  <main class="page-main">
+</section>
 
-    <!-- ===== REGISTRATION FORM CARD ===== -->
-    <section class="card form-card">
-      <h2 class="card-heading">
-        <span class="heading-accent">📋</span> New Registration
-      </h2>
+<section class="about">
 
-      <!-- form has id="regForm" so JS can grab it -->
-      <form id="regForm" novalidate>
+    <h2>About Placement Tracker</h2>
 
-        <!-- ── Row 1: Full Name + Email ── -->
-        <div class="form-row two-col">
+    <p>
+        Placement Tracker helps students manage placement activities, monitor progress and stay ready for upcoming placement drives.
+    </p>
 
-          <!-- 1. TEXTBOX – Full Name -->
-          <div class="form-group">
-            <label for="fullName">Full Name <span class="required">*</span></label>
-            <input
-              type="text"
-              id="fullName"
-              name="fullName"
-              placeholder="e.g. Aryan Sharma"
-              autocomplete="name"
-            />
-            <span class="error-msg" id="err-fullName"></span>
-          </div>
+</section>
 
-          <!-- 2. EMAIL -->
-          <div class="form-group">
-            <label for="email">Email Address <span class="required">*</span></label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              placeholder="you@example.com"
-              autocomplete="email"
-            />
-            <span class="error-msg" id="err-email"></span>
-          </div>
+<section id="dashboard" class="dashboard">
 
-        </div><!-- /form-row -->
+    <div class="card">
+        <h3>Total Tasks</h3>
+        <p id="totalTasks">0</p>
+    </div>
 
-        <!-- ── Row 2: Password + Age ── -->
-        <div class="form-row two-col">
+    <div class="card">
+        <h3>Completed</h3>
+        <p id="completedTasks">0</p>
+    </div>
 
-          <!-- 3. PASSWORD -->
-          <div class="form-group">
-            <label for="password">Password <span class="required">*</span></label>
-            <div class="input-wrap">
-              <input
-                type="password"
-                id="password"
-                name="password"
-                placeholder="Min. 6 characters"
-                autocomplete="new-password"
-              />
-              <!-- Toggle password visibility -->
-              <button type="button" class="toggle-pw" aria-label="Show/hide password" onclick="togglePassword()">👁</button>
-            </div>
-            <span class="error-msg" id="err-password"></span>
-          </div>
+    <div class="card">
+        <h3>Pending</h3>
+        <p id="pendingTasks">0</p>
+    </div>
 
-          <!-- 4. NUMBER – Age -->
-          <div class="form-group">
-            <label for="age">Age <span class="required">*</span></label>
-            <input
-              type="number"
-              id="age"
-              name="age"
-              placeholder="e.g. 20"
-              min="10"
-              max="60"
-            />
-            <span class="error-msg" id="err-age"></span>
-          </div>
+</section>
 
-        </div><!-- /form-row -->
+<section id="add-task" class="task-form-section">
 
-        <!-- ── Row 3: DOB + Course ── -->
-        <div class="form-row two-col">
+    <h2>Add Placement Task</h2>
 
-          <!-- 5. DATE PICKER – DOB -->
-          <div class="form-group">
-            <label for="dob">Date of Birth <span class="required">*</span></label>
-            <input type="date" id="dob" name="dob" />
-            <span class="error-msg" id="err-dob"></span>
-          </div>
+    <form id="taskForm">
 
-          <!-- 6. DROPDOWN – Course -->
-          <div class="form-group">
-            <label for="course">Select Course <span class="required">*</span></label>
-            <select id="course" name="course">
-              <option value="">-- Choose a course --</option>
-              <option value="BSc Computer Science">BSc Computer Science</option>
-              <option value="BSc Information Technology">BSc Information Technology</option>
-              <option value="BCA">BCA</option>
-              <option value="MCA">MCA</option>
-              <option value="MTech CSE">MTech CSE</option>
-              <option value="BBA">BBA</option>
-              <option value="MBA">MBA</option>
-            </select>
-            <span class="error-msg" id="err-course"></span>
-          </div>
+        <label>Company Name</label>
+        <input type="text" id="company" required>
 
-        </div><!-- /form-row -->
+        <label>Task Category</label>
 
-        <!-- ── Row 4: Gender (Radio Buttons) ── -->
-        <div class="form-group">
-          <label class="group-label">Gender <span class="required">*</span></label>
-          <div class="radio-group">
-            <label class="radio-label">
-              <input type="radio" name="gender" value="Male" /> Male
-            </label>
-            <label class="radio-label">
-              <input type="radio" name="gender" value="Female" /> Female
-            </label>
-            <label class="radio-label">
-              <input type="radio" name="gender" value="Other" /> Other
-            </label>
-            <label class="radio-label">
-              <input type="radio" name="gender" value="Prefer not to say" /> Prefer not to say
-            </label>
-          </div>
-          <span class="error-msg" id="err-gender"></span>
+        <select id="category" required>
+            <option value="">Select Category</option>
+            <option>Aptitude</option>
+            <option>Coding</option>
+            <option>Resume</option>
+            <option>Mock Interview</option>
+            <option>HR Preparation</option>
+            <option>Company Application</option>
+        </select>
+
+        <label>Deadline</label>
+        <input type="date" id="deadline" required>
+
+        <label>Priority</label>
+
+        <select id="priority" required>
+            <option value="">Select Priority</option>
+            <option>High</option>
+            <option>Medium</option>
+            <option>Low</option>
+        </select>
+
+        <button type="submit">
+            Add Task
+        </button>
+
+    </form>
+
+</section>
+
+<section class="tasks">
+
+    <h2>Your Tasks</h2>
+
+    <div id="taskList">
+
+    </div>
+
+</section>
+
+<section class="recruiters">
+
+    <h2>Top Recruiters</h2>
+
+    <div class="recruiter-container">
+
+        <div class="recruiter-card">Adobe</div>
+        <div class="recruiter-card">Amazon</div>
+        <div class="recruiter-card">TCS</div>
+        <div class="recruiter-card">Infosys</div>
+        <div class="recruiter-card">Wipro</div>
+
+    </div>
+
+</section>
+
+<section id="tips" class="tips">
+
+    <h2>Placement Tips</h2>
+
+    <div class="tip-container">
+
+        <div class="tip-card">
+            Practice aptitude daily.
         </div>
 
-        <!-- ── Row 5: Skills / Hobbies (Checkboxes) ── -->
-        <div class="form-group">
-          <label class="group-label">Skills / Hobbies <span class="required">*</span> <em>(pick at least one)</em></label>
-          <div class="checkbox-group">
-            <label class="check-label"><input type="checkbox" name="skills" value="Web Development" /> Web Development</label>
-            <label class="check-label"><input type="checkbox" name="skills" value="Data Science" /> Data Science</label>
-            <label class="check-label"><input type="checkbox" name="skills" value="AI / ML" /> AI / ML</label>
-            <label class="check-label"><input type="checkbox" name="skills" value="Cybersecurity" /> Cybersecurity</label>
-            <label class="check-label"><input type="checkbox" name="skills" value="Mobile Development" /> Mobile Development</label>
-            <label class="check-label"><input type="checkbox" name="skills" value="Cloud Computing" /> Cloud Computing</label>
-            <label class="check-label"><input type="checkbox" name="skills" value="Gaming" /> Gaming</label>
-            <label class="check-label"><input type="checkbox" name="skills" value="Photography" /> Photography</label>
-          </div>
-          <span class="error-msg" id="err-skills"></span>
+        <div class="tip-card">
+            Solve coding questions regularly.
         </div>
 
-        <!-- ── Row 6: Address (Textarea) ── -->
-        <div class="form-group">
-          <label for="address">Address <span class="required">*</span></label>
-          <textarea
-            id="address"
-            name="address"
-            rows="3"
-            placeholder="House No, Street, City, State, PIN"
-          ></textarea>
-          <span class="error-msg" id="err-address"></span>
+        <div class="tip-card">
+            Update your resume frequently.
         </div>
 
-        <!-- ── Row 7: Profile Photo (File Upload) ── -->
-        <div class="form-group">
-          <label for="photo">Profile Photo</label>
-          <div class="file-upload-wrapper">
-            <label for="photo" class="file-upload-btn">📁 Choose Photo</label>
-            <input type="file" id="photo" name="photo" accept="image/*" />
-            <span class="file-name-display" id="fileNameDisplay">No file chosen</span>
-          </div>
-          <small>Optional – JPG / PNG / WEBP accepted</small>
+        <div class="tip-card">
+            Attend mock interviews.
         </div>
 
-        <!-- ── Buttons ── -->
-        <div class="btn-row">
-          <!-- Submit triggers the arrow function in script.js -->
-          <button type="submit" class="btn btn-primary">🎓 Register Now</button>
-          <!-- Reset clears the form and hides the card -->
-          <button type="reset"  class="btn btn-secondary" id="resetBtn">↺ Reset Form</button>
+        <div class="tip-card">
+            Improve communication skills.
         </div>
 
-      </form><!-- /regForm -->
-    </section><!-- /form-card -->
-
-    <!-- ===== PROFILE CARD (shown after successful registration) ===== -->
-    <!-- Hidden by default; JS removes the "hidden" class to show it -->
-    <section class="card profile-card hidden" id="profileCard">
-
-      <div class="profile-card-header">
-        <!-- Profile photo or initials avatar -->
-        <div class="avatar-wrap">
-          <img src="" alt="Profile Photo" id="profilePhoto" class="avatar-img hidden" />
-          <div class="avatar-initials" id="avatarInitials"></div>
-        </div>
-        <div>
-          <h2 class="profile-name" id="profileName"></h2>
-          <p class="profile-course" id="profileCourse"></p>
-        </div>
-      </div>
-
-      <div class="profile-details">
-
-        <div class="detail-row">
-          <span class="detail-label">📧 Email</span>
-          <span class="detail-value" id="profileEmail"></span>
+        <div class="tip-card">
+            Stay consistent and confident.
         </div>
 
-        <div class="detail-row">
-          <span class="detail-label">🎂 Date of Birth</span>
-          <span class="detail-value" id="profileDob"></span>
-        </div>
+    </div>
 
-        <div class="detail-row">
-          <span class="detail-label">🔢 Age</span>
-          <span class="detail-value" id="profileAge"></span>
-        </div>
+</section>
 
-        <div class="detail-row">
-          <span class="detail-label">⚧ Gender</span>
-          <span class="detail-value" id="profileGender"></span>
-        </div>
+<section class="cta">
 
-        <div class="detail-row">
-          <span class="detail-label">💡 Skills</span>
-          <span class="detail-value" id="profileSkills"></span>
-        </div>
+    <h2>Ready For Placements?</h2>
 
-        <div class="detail-row">
-          <span class="detail-label">🏠 Address</span>
-          <span class="detail-value" id="profileAddress"></span>
-        </div>
+    <p>
+        Register now and begin your placement preparation journey.
+    </p>
 
-      </div><!-- /profile-details -->
+    <a href="register.html">
+        Register Here
+    </a>
 
-      <p class="saved-note">✅ Registration saved to <strong>localStorage</strong></p>
+</section>
 
-    </section><!-- /profileCard -->
+<footer>
 
-  </main><!-- /page-main -->
+    <p>
+        © 2026 Placement Preparation Tracker
+    </p>
 
-  <!-- ===== FOOTER ===== -->
-  <footer class="site-footer">
-    <p>Student Registration Portal &copy; 2025 &mdash; Built with HTML, CSS &amp; JavaScript</p>
-  </footer>
+</footer>
 
-  <!-- Link to external JavaScript (placed at bottom so DOM is ready) -->
-  <script src="script.js"></script>
+<script src="script.js"></script>
 
 </body>
 </html>

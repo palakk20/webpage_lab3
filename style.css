@@ -1,531 +1,431 @@
-/* ==========================================================
-   style.css  –  Student Registration Portal
-   Author : Student Project
-   Purpose: Modern, responsive UI using only plain CSS
-   ========================================================== */
-
-
-/* ── 1. CSS CUSTOM PROPERTIES (variables) ──────────────────
-   Change these to re-skin the whole site in one place.
-   ---------------------------------------------------------- */
-:root {
-  /* Palette */
-  --primary:       #5c6ef8;   /* indigo-blue – brand colour  */
-  --primary-dark:  #4254e0;   /* darker shade for hover      */
-  --accent:        #f97316;   /* orange – highlight / badge  */
-  --success:       #22c55e;   /* green – saved note          */
-  --danger:        #ef4444;   /* red – validation errors     */
-  --bg-page:       #eef2ff;   /* light indigo tint           */
-  --bg-card:       #ffffff;
-  --text-main:     #1e1b4b;   /* near-black indigo           */
-  --text-sub:      #6b7280;   /* muted grey                  */
-  --border:        #d1d5db;
-
-  /* Gradient used in header & avatar */
-  --grad: linear-gradient(135deg, #5c6ef8 0%, #818cf8 50%, #c084fc 100%);
-
-  /* Spacing & radius */
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --shadow:    0 4px 24px rgba(92, 110, 248, 0.13);
-  --shadow-hover: 0 8px 32px rgba(92, 110, 248, 0.22);
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+    scroll-behavior:smooth;
 }
 
-
-/* ── 2. RESET & BASE ───────────────────────────────────────*/
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+body{
+    background:#f4f7fc;
+    color:#333;
+    line-height:1.6;
 }
 
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-  background: var(--bg-page);
-  color: var(--text-main);
-  min-height: 100vh;
-  line-height: 1.6;
+section{
+    padding:80px 8%;
 }
 
-/* ── 3. SITE HEADER ────────────────────────────────────────*/
-.site-header {
-  background: var(--grad);
-  color: #fff;
-  padding: 28px 20px 32px;
-  text-align: center;
+.navbar{
+    background:#16213e;
+    color:white;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 4px 15px rgba(0,0,0,0.15);
 }
 
-.header-inner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  flex-wrap: wrap;           /* wraps on small screens */
+.logo{
+    font-size:32px;
+    font-weight:bold;
 }
 
-/* Circular logo monogram */
-.logo-mark {
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.25);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.4rem;
-  font-weight: 800;
-  letter-spacing: 1px;
-  border: 2px solid rgba(255,255,255,0.5);
-  flex-shrink: 0;
+.logo span{
+    color:#f7c600;
 }
 
-.site-title {
-  font-size: clamp(1.4rem, 4vw, 2rem);
-  font-weight: 800;
-  letter-spacing: -0.5px;
+.nav-links{
+    list-style:none;
+    display:flex;
+    gap:35px;
 }
 
-.site-sub {
-  font-size: 0.92rem;
-  opacity: 0.85;
-  margin-top: 2px;
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    font-size:17px;
+    transition:0.3s;
 }
 
-
-/* ── 4. MAIN LAYOUT ────────────────────────────────────────*/
-.page-main {
-  max-width: 860px;
-  margin: 0 auto;
-  padding: 36px 16px 60px;
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
+.nav-links a:hover{
+    color:#f7c600;
 }
 
+.hero{
+    min-height:90vh;
+    background:
+    linear-gradient(
+        rgba(0,0,0,0.55),
+        rgba(0,0,0,0.55)
+    ),
+    url("campus.jpg");
 
-/* ── 5. CARD BASE ──────────────────────────────────────────*/
-.card {
-  background: var(--bg-card);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow);
-  padding: 36px 40px;
-  transition: box-shadow 0.25s;
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    display:flex;
+    align-items:center;
 }
 
-.card:hover { box-shadow: var(--shadow-hover); }
-
-/* Heading inside card */
-.card-heading {
-  font-size: 1.25rem;
-  font-weight: 700;
-  margin-bottom: 28px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--primary);
-  border-bottom: 2px solid var(--bg-page);
-  padding-bottom: 14px;
+.hero-content{
+    max-width:700px;
+    color:white;
 }
 
-.heading-accent { font-size: 1.4rem; }
-
-
-/* ── 6. FORM LAYOUT ────────────────────────────────────────*/
-
-/* Two-column row (collapses to single on mobile) */
-.form-row.two-col {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 24px;
+.hero h2{
+    font-size:65px;
+    line-height:80px;
+    margin-bottom:25px;
 }
 
-/* Each field group: label + input + error */
-.form-group {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 20px;
+.hero span{
+    color:#f7c600;
 }
 
-/* Labels */
-.form-group label,
-.group-label {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--text-main);
-  margin-bottom: 6px;
-  display: block;
+.hero p{
+    font-size:22px;
+    margin-bottom:35px;
 }
 
-.group-label em {
-  font-weight: 400;
-  color: var(--text-sub);
-  font-style: normal;
+.hero-buttons{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
 }
 
-/* Red asterisk for required fields */
-.required { color: var(--danger); margin-left: 2px; }
-
-
-/* ── 7. INPUT STYLES ───────────────────────────────────────*/
-input[type="text"],
-input[type="email"],
-input[type="password"],
-input[type="number"],
-input[type="date"],
-select,
-textarea {
-  width: 100%;
-  padding: 10px 14px;
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-sm);
-  font-size: 0.95rem;
-  font-family: inherit;
-  color: var(--text-main);
-  background: #fafafa;
-  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
-  outline: none;
+.btn{
+    text-decoration:none;
+    padding:15px 35px;
+    border-radius:50px;
+    font-weight:bold;
+    transition:0.3s;
 }
 
-/* Focus ring */
-input:focus,
-select:focus,
-textarea:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(92,110,248,0.15);
-  background: #fff;
+.btn-yellow{
+    background:#f7c600;
+    color:black;
 }
 
-/* Invalid state (added by JS on validation failure) */
-input.invalid,
-select.invalid,
-textarea.invalid {
-  border-color: var(--danger);
-  box-shadow: 0 0 0 3px rgba(239,68,68,0.12);
+.btn-white{
+    background:white;
+    color:#16213e;
 }
 
-/* Placeholder colour */
-input::placeholder,
-textarea::placeholder { color: #b0b8c4; }
-
-/* Textarea resize only vertically */
-textarea { resize: vertical; min-height: 80px; }
-
-/* Select arrow custom styling */
-select { cursor: pointer; appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235c6ef8' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 14px center;
-  padding-right: 38px;
+.btn:hover{
+    transform:translateY(-4px);
 }
 
-
-/* ── 8. PASSWORD TOGGLE ────────────────────────────────────*/
-.input-wrap {
-  position: relative;
-  display: flex;
-  align-items: center;
+.about{
+    text-align:center;
 }
 
-.input-wrap input { padding-right: 44px; }
-
-.toggle-pw {
-  position: absolute;
-  right: 10px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-size: 1rem;
-  opacity: 0.6;
-  transition: opacity 0.15s;
-  padding: 0;
-  line-height: 1;
+.about h2{
+    color:#16213e;
+    font-size:40px;
+    margin-bottom:20px;
 }
 
-.toggle-pw:hover { opacity: 1; }
-
-
-/* ── 9. RADIO & CHECKBOX GROUPS ────────────────────────────*/
-.radio-group,
-.checkbox-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 20px;
-  margin-top: 4px;
+.about p{
+    max-width:800px;
+    margin:auto;
+    font-size:20px;
 }
 
-.radio-label,
-.check-label {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 0.92rem;
-  cursor: pointer;
-  user-select: none;
-  color: var(--text-main);
+.dashboard{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
 }
 
-/* Custom accent colour for radio / checkbox */
-input[type="radio"],
-input[type="checkbox"] {
-  accent-color: var(--primary);
-  width: 16px;
-  height: 16px;
-  cursor: pointer;
+.card{
+    width:280px;
+    min-height:220px;
+    border-radius:20px;
+    padding:40px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    box-shadow:0 15px 35px rgba(0,0,0,0.12);
+    transition:0.3s;
 }
 
-
-/* ── 10. FILE UPLOAD ───────────────────────────────────────*/
-/* Hide the native file input; show a styled button instead */
-input[type="file"] {
-  display: none;
+.card:nth-child(1){
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
 }
 
-.file-upload-wrapper {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 4px;
+.card:nth-child(2){
+    background:linear-gradient(135deg,#10b981,#059669);
 }
 
-.file-upload-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 16px;
-  background: var(--bg-page);
-  border: 1.5px dashed var(--primary);
-  border-radius: var(--radius-sm);
-  color: var(--primary);
-  font-size: 0.88rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s;
+.card:nth-child(3){
+    background:linear-gradient(135deg,#f59e0b,#d97706);
 }
 
-.file-upload-btn:hover { background: #dde3ff; }
-
-.file-name-display {
-  font-size: 0.82rem;
-  color: var(--text-sub);
-  font-style: italic;
+.card:hover{
+    transform:translateY(-10px);
 }
 
-small {
-  color: var(--text-sub);
-  font-size: 0.78rem;
-  margin-top: 4px;
+.card h3{
+    margin-bottom:20px;
 }
 
-
-/* ── 11. ERROR MESSAGES ────────────────────────────────────*/
-.error-msg {
-  color: var(--danger);
-  font-size: 0.78rem;
-  font-weight: 500;
-  margin-top: 4px;
-  min-height: 16px;    /* reserve space so layout doesn't jump */
-  display: block;
+.card p{
+    font-size:50px;
+    font-weight:bold;
 }
 
-
-/* ── 12. BUTTONS ───────────────────────────────────────────*/
-.btn-row {
-  display: flex;
-  gap: 14px;
-  margin-top: 10px;
-  flex-wrap: wrap;
+.task-form-section{
+    background:white;
+    border-radius:25px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.08);
+    max-width:900px;
+    margin:auto;
 }
 
-.btn {
-  padding: 12px 32px;
-  font-size: 0.97rem;
-  font-weight: 700;
-  border: none;
-  border-radius: 50px;      /* pill shape */
-  cursor: pointer;
-  transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
-  letter-spacing: 0.3px;
+.task-form-section h2{
+    text-align:center;
+    color:#16213e;
+    margin-bottom:30px;
 }
 
-.btn:active { transform: scale(0.97); }
-
-/* Primary – gradient register button */
-.btn-primary {
-  background: var(--grad);
-  color: #fff;
-  box-shadow: 0 4px 14px rgba(92,110,248,0.35);
+#taskForm{
+    display:flex;
+    flex-direction:column;
 }
 
-.btn-primary:hover {
-  box-shadow: 0 6px 20px rgba(92,110,248,0.45);
-  transform: translateY(-1px);
+#taskForm label{
+    margin-top:20px;
+    margin-bottom:8px;
+    font-weight:bold;
 }
 
-/* Secondary – ghost reset button */
-.btn-secondary {
-  background: transparent;
-  color: var(--primary);
-  border: 2px solid var(--primary);
+#taskForm input,
+#taskForm select{
+    padding:15px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    font-size:16px;
 }
 
-.btn-secondary:hover {
-  background: var(--bg-page);
+#taskForm input:focus,
+#taskForm select:focus{
+    outline:none;
+    border:2px solid #2563eb;
 }
 
-
-/* ── 13. PROFILE CARD ──────────────────────────────────────*/
-
-/* Hide by default; JS will remove this class */
-.hidden { display: none !important; }
-
-/* Animated entrance */
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to   { opacity: 1; transform: translateY(0); }
+#taskForm button{
+    margin-top:30px;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#16213e;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
 }
 
-.profile-card {
-  animation: slideUp 0.45s ease forwards;
-  border-top: 5px solid var(--primary);
+#taskForm button:hover{
+    background:#2563eb;
 }
 
-/* Header row: avatar + name/course */
-.profile-card-header {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  margin-bottom: 24px;
-  padding-bottom: 20px;
-  border-bottom: 1.5px solid var(--bg-page);
-  flex-wrap: wrap;
+.tasks h2{
+    text-align:center;
+    color:#16213e;
+    margin-bottom:40px;
 }
 
-/* Avatar circle */
-.avatar-wrap {
-  position: relative;
-  width: 80px;
-  height: 80px;
-  flex-shrink: 0;
+#taskList{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
 }
 
-.avatar-img,
-.avatar-initials {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 3px solid var(--primary);
+.task-card{
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    border-left:6px solid #2563eb;
+    box-shadow:0 15px 35px rgba(0,0,0,0.08);
+    transition:0.3s;
 }
 
-.avatar-initials {
-  background: var(--grad);
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.6rem;
-  font-weight: 800;
-  letter-spacing: 1px;
+.task-card:hover{
+    transform:translateY(-10px);
 }
 
-.profile-name {
-  font-size: 1.35rem;
-  font-weight: 800;
-  color: var(--primary);
+.task-card h3{
+    color:#16213e;
+    margin-bottom:15px;
 }
 
-.profile-course {
-  font-size: 0.9rem;
-  color: var(--text-sub);
-  margin-top: 2px;
+.task-card p{
+    margin-bottom:10px;
 }
 
-/* Detail rows */
-.profile-details {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+.task-buttons{
+    display:flex;
+    justify-content:space-between;
+    margin-top:20px;
 }
 
-.detail-row {
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-  padding: 12px 16px;
-  background: var(--bg-page);
-  border-radius: var(--radius-sm);
-  flex-wrap: wrap;
+.complete-btn,
+.delete-btn{
+    border:none;
+    padding:10px 18px;
+    border-radius:8px;
+    color:white;
+    cursor:pointer;
 }
 
-.detail-label {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--text-sub);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  min-width: 140px;
-  flex-shrink: 0;
+.complete-btn{
+    background:#10b981;
 }
 
-.detail-value {
-  font-size: 0.95rem;
-  color: var(--text-main);
-  font-weight: 500;
-  flex: 1;
-  word-break: break-word;
+.delete-btn{
+    background:#ef4444;
 }
 
-/* Saved note at the bottom */
-.saved-note {
-  margin-top: 22px;
-  text-align: center;
-  font-size: 0.85rem;
-  color: var(--success);
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
-  border-radius: var(--radius-sm);
-  padding: 10px 16px;
+.recruiters{
+    text-align:center;
 }
 
-
-/* ── 14. SITE FOOTER ───────────────────────────────────────*/
-.site-footer {
-  text-align: center;
-  padding: 20px;
-  font-size: 0.8rem;
-  color: var(--text-sub);
-  border-top: 1px solid var(--border);
-  background: #fff;
+.recruiters h2{
+    color:#16213e;
+    margin-bottom:40px;
 }
 
+.recruiter-container{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    flex-wrap:wrap;
+}
 
-/* ── 15. RESPONSIVE – MEDIA QUERIES ────────────────────────
-   Breakpoint: 600 px (tablet / mobile boundary)
-   ---------------------------------------------------------- */
-@media (max-width: 600px) {
+.recruiter-card{
+    background:white;
+    padding:30px 45px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    font-size:22px;
+    font-weight:bold;
+    transition:0.3s;
+}
 
-  /* Card gets narrower padding on phones */
-  .card { padding: 24px 18px; }
+.recruiter-card:hover{
+    transform:translateY(-8px);
+}
 
-  /* Stack the two-column row to single column */
-  .form-row.two-col {
-    grid-template-columns: 1fr;
-  }
+.tips h2{
+    text-align:center;
+    color:#16213e;
+    margin-bottom:40px;
+}
 
-  /* Stack buttons vertically */
-  .btn-row {
-    flex-direction: column;
-  }
+.tip-container{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
 
-  .btn { width: 100%; text-align: center; }
+.tip-card{
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
 
-  /* Profile card header stacks */
-  .profile-card-header { flex-direction: column; align-items: flex-start; }
+.tip-card:hover{
+    transform:translateY(-10px);
+}
 
-  /* Detail rows: label becomes full width */
-  .detail-label { min-width: unset; width: 100%; }
+.cta{
+    background:#16213e;
+    color:white;
+    text-align:center;
+    border-radius:25px;
+    margin:80px 8%;
+}
+
+.cta h2{
+    font-size:42px;
+    margin-bottom:20px;
+}
+
+.cta p{
+    font-size:20px;
+    margin-bottom:30px;
+}
+
+.cta a{
+    text-decoration:none;
+    background:#f7c600;
+    color:black;
+    padding:15px 35px;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+footer{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+    }
+
+    .nav-links{
+        margin-top:20px;
+        flex-direction:column;
+        gap:15px;
+        text-align:center;
+    }
+
+    .hero{
+        justify-content:center;
+        text-align:center;
+    }
+
+    .hero h2{
+        font-size:42px;
+        line-height:55px;
+    }
+
+    .hero p{
+        font-size:18px;
+    }
+
+    .hero-buttons{
+        justify-content:center;
+    }
+
+    .dashboard{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .card{
+        width:100%;
+        max-width:350px;
+    }
+
+    #taskList{
+        grid-template-columns:1fr;
+    }
 }

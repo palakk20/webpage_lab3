@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Portal</title>
+    <link rel="stylesheet" href="register.css">
+</head>
+<body>
+
+<div id="home">
+    <h1>Welcome to Student Registration Portal</h1>
+    <p>Register today and begin your journey towards a successful career.</p>
+    <button onclick="showForm()">Register Now</button>
+</div>
+
+<div id="registerPage">
+
+    <div class="main-container">
+
+        <div class="left-panel">
+
+            <h1>Student Registration Portal</h1>
+
+            <p>
+                Register once and unlock a world of opportunities.
+            </p>
+
+            <div class="feature-box">
+
+                <div>
+                    <h3>📚 Quality Education</h3>
+                    <p>Learn from experienced faculty and industry experts.</p>
+                </div>
+
+                <div>
+                    <h3>🏆 Bright Future</h3>
+                    <p>Build your career through placements and internships.</p>
+                </div>
+
+                <div>
+                    <h3>🏫 Our Campus</h3>
+                    <p>A beautiful place to learn, grow and innovate.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="container">
+
+            <h2>🎓 Registration Form</h2>
+
+            <form id="myForm">
+
+                <label>Full Name</label>
+                <input type="text" id="name" placeholder="Enter Full Name">
+                <span class="error" id="errName"></span>
+
+                <label>Email</label>
+                <input type="email" id="email" placeholder="Enter Email">
+                <span class="error" id="errEmail"></span>
+
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Enter Password">
+                <span class="error" id="errPassword"></span>
+
+                <label>Date of Birth</label>
+                <input type="date" id="dob">
+                <span class="error" id="errDob"></span>
+
+                <label>Course</label>
+
+                <select id="course">
+                    <option value="">Select Course</option>
+                    <option>MCA</option>
+                    <option>BCA</option>
+                    <option>MBA</option>
+                </select>
+
+                <span class="error" id="errCourse"></span>
+
+                <label>Gender</label>
+
+                <div class="radio">
+                    <input type="radio" name="gender" value="Male"> Male
+                    <input type="radio" name="gender" value="Female"> Female
+                    <input type="radio" name="gender" value="Other"> Other
+                </div>
+
+                <span class="error" id="errGender"></span>
+
+                <label>Skills</label>
+
+                <div class="check">
+                    <input type="checkbox" name="skill" value="HTML"> HTML
+                    <input type="checkbox" name="skill" value="CSS"> CSS
+                    <input type="checkbox" name="skill" value="JavaScript"> JavaScript
+                    <input type="checkbox" name="skill" value="React"> React
+                </div>
+
+                <span class="error" id="errSkill"></span>
+
+                <label>Address</label>
+
+                <textarea id="address" rows="4" placeholder="Enter Address"></textarea>
+
+                <span class="error" id="errAddress"></span>
+
+                <label>Upload Photo</label>
+
+                <input type="file" id="photo">
+
+                <button type="submit">Register</button>
+                <button type="reset">Reset</button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div class="card" id="card">
+
+        <div class="profile-pic">
+            <img id="cphoto" src="" alt="Student Photo">
+        </div>
+
+        <h2>Student Details</h2>
+
+        <p>👤 <b>Name :</b> <span id="cname"></span></p>
+        <p>📧 <b>Email :</b> <span id="cemail"></span></p>
+        <p>🎂 <b>DOB :</b> <span id="cdob"></span></p>
+        <p>🎓 <b>Course :</b> <span id="ccourse"></span></p>
+        <p>⚧ <b>Gender :</b> <span id="cgender"></span></p>
+        <p>💻 <b>Skills :</b> <span id="cskill"></span></p>
+        <p>📍 <b>Address :</b> <span id="caddress"></span></p>
+
+    </div>
+
+</div>
+
+<script src="register.js"></script>
+
+</body>
+</html>
